@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* Primary color */
+@theme {
+  --color-primary: rgba(68, 32, 99, 1);
+}
+
+/* ----------------- Scroll Animation ----------------- */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 20s linear infinite;
+}
+
+/* ----------------- Continuous Loading Line ----------------- */
+.loading-line {
+  position: relative;
+  width: 100%;
+  height: 8px; /* Adjust thickness */
+  overflow: hidden;
+  border-radius: 9999px; /* Fully rounded */
+  background-color: #e5e7eb; /* Tailwind gray-200 fallback */
+}
+
+.loading-line::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%; /* Twice the width for continuous effect */
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    #3b82f6,
+    #60a5fa,
+    #93c5fd
+  ); /* Tailwind blues */
+  animation: scroll 20s linear infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+body {
+  margin: 0;
+}
+/* :root {
+  --font-nixie: "Nixie One", cursive;
+} */
+.font-nixie {
+  font-family: "Nixie One", cursive;
+}
+.font-lora {
+  font-family: "Lora", serif;
+}
+@keyframes growLine {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-grow {
+  animation: growLine 3s linear forwards;
+}
+/* @keyframes flicker {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+.flicker {
+  animation: flicker 0.8s infinite;
+} */
